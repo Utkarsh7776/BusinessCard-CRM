@@ -9,7 +9,14 @@ const cardSchema = new mongoose.Schema({
   website: String,
   address: String,
   rawText: String,
-  converted: { type: Boolean, default: false }
+  field: { type: String, default: '' },
+  status: { type: String, enum: ['Lead', 'Contact', 'Customer'], default: 'Lead' },
+  source: { type: String, default: 'Business Card Scan' },
+  owner: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
+  assignedTo: { type: String, default: '' },
+  converted: { type: Boolean, default: false },
+  createdAt: { type: Date, default: Date.now },
+  comment: { type: String, default: '' }
 });
 
 export default mongoose.model("Card", cardSchema);

@@ -1,25 +1,43 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
+import AuthGuard from "./components/AuthGuard";
+import Dashboard from "./pages/Dashboard";
 import Analytics from "./pages/Analytics";
 import Contacts from "./pages/Contacts";
 import Leads from "./pages/Leads";
 import Scanner from "./pages/Scanner";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import Broadcast from "./pages/Broadcast";
+
+function AppContent() {
+  const location = useLocation();
+  const isPublicPage = location.pathname === "/login" || location.pathname === "/register";
+
+  return (
+    <div className="min-h-screen bg-[#F8FAFC]">
+      {!isPublicPage && <Navbar />}
+      <main className={!isPublicPage ? "max-w-[1400px] mx-auto px-6 md:px-10 pt-20 mt-16" : ""}>
+        <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/" element={<AuthGuard><Navigate to="/dashboard" /></AuthGuard>} />
+          <Route path="/dashboard" element={<AuthGuard><Dashboard /></AuthGuard>} />
+          <Route path="/analytics" element={<AuthGuard><Analytics /></AuthGuard>} />
+          <Route path="/scan" element={<AuthGuard><Scanner /></AuthGuard>} />
+          <Route path="/leads" element={<AuthGuard><Leads /></AuthGuard>} />
+          <Route path="/broadcast" element={<AuthGuard><Broadcast /></AuthGuard>} />
+          <Route path="/contacts" element={<AuthGuard><Contacts /></AuthGuard>} />
+        </Routes>
+      </main>
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <Router>
-      <div className="min-h-screen bg-[#F8FAFC]">
-        <Navbar />
-        <main className="max-w-[1400px] mx-auto p-6 md:p-10">
-          <Routes>
-            <Route path="/" element={<Navigate to="/analytics" />} />
-            <Route path="/analytics" element={<Analytics />} />
-            <Route path="/dashboard" element={<Navigate to="/analytics" />} />
-            <Route path="/scan" element={<Scanner />} />
-            <Route path="/leads" element={<Leads />} />
-            <Route path="/contacts" element={<Contacts />} />
-          </Routes>
-        </main>
-      </div>
+      <AppContent />
     </Router>
   );
 }

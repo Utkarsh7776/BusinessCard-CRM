@@ -1,27 +1,72 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 .input {
-  @apply border p-2 rounded w-full;
+  border: 1px solid #e5e7eb;
+  padding: 0.5rem;
+  border-radius: 0.25rem;
+  width: 100%;
 }
 
 .btn-blue {
-  @apply bg-blue-600 text-white px-3 py-1 rounded;
+  background-color: #2563eb;
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.25rem;
 }
+
 .btn-green {
-  @apply bg-green-600 text-white px-3 py-1 rounded;
+  background-color: #16a34a;
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.25rem;
 }
+
 .btn-red {
-  @apply bg-red-600 text-white px-3 py-1 rounded;
+  background-color: #dc2626;
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.25rem;
 }
+
 .btn-yellow {
-  @apply bg-yellow-500 text-white px-3 py-1 rounded;
+  background-color: #eab308;
+  color: white;
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.25rem;
 }
 
 .modal {
-  @apply fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
+
 .modal-box {
-  @apply bg-white p-6 rounded w-full max-w-lg space-y-3;
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: 0.25rem;
+  width: 100%;
+  max-width: 32rem;
+}
+
+.modal-box > * + * {
+  margin-top: 0.75rem;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in {
+  animation: slideDown 0.3s ease-out forwards;
 }
