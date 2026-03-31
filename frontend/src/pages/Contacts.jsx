@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { Search, MoreVertical, Building2, Mail, Phone, Tag, X, Edit2, UserPlus, Trash2, User, UserCheck, MapPin } from 'lucide-react';
+import { Search, MoreVertical, Building2, Mail, Phone, Tag, X, Edit2, UserPlus, Trash2, User, UserCheck, MapPin, Loader2 } from 'lucide-react';
 import { API } from '../api';
 
 export default function Contacts() {
   const [contacts, setContacts] = useState([]);
+  const [loading, setLoading] = useState(true);
   const [activeFilter, setActiveFilter] = useState('All');
   const [menuOpen, setMenuOpen] = useState(null);
   const [editingContact, setEditingContact] = useState(null);
@@ -12,7 +13,11 @@ export default function Contacts() {
   const [convertDialog, setConvertDialog] = useState(null);
 
   const fetchContacts = () => {
-    API.get('/cards').then(res => setContacts(res.data)).catch(console.error);
+    setLoading(true);
+    API.get('/cards')
+      .then(res => setContacts(res.data))
+      .catch(console.error)
+      .finally(() => setLoading(false));
   };
 
   useEffect(() => {
@@ -363,7 +368,12 @@ export default function Contacts() {
       }
 
       {
-        filteredContacts.length === 0 && (
+        loading ? (
+          <div className="flex flex-col items-center justify-center py-20 gap-4">
+            <Loader2 className="w-10 h-10 text-indigo-600 animate-spin" />
+            <p className="text-slate-500 font-medium animate-pulse">Fetching contacts, please wait...</p>
+          </div>
+        ) : filteredContacts.length === 0 && (
           <div className="text-center py-12 text-slate-400">
             No contacts found. Scan a business card to add contacts.
           </div>
